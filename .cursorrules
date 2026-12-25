@@ -96,6 +96,9 @@ index.html の `.section-pickup` 内の画像・題名・日付・説明だけ�
 ---
 
 ## 公開手順
+0. **style.css・pages.css・main.js を変えたときは、6ページすべての読み込み部分の版番号を新しい日付にする**
+   （例：`assets/css/style.css?v=20261226` → `?v=20270110`）。
+   CSSはブラウザに4時間保存されるため、番号を変えないとお客様の画面に古い見た目が残ります。
 1. 編集して保存
 2. Cursorの「ソース管理」で変更を確認 → メッセージを書いて Commit → Sync（Push）
 3. 1〜2分で https://eveoneonline.com/ に反映
