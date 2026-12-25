@@ -1,178 +1,101 @@
-# MAEDA COSMETICS ホームページ — AI編集ガイド
+# 株式会社EVEONE 公式サイト — AI編集ルール
 
-このファイルは、CursorなどのAIツールでこのサイトを編集する際のガイドです。
-編集者（前田さん）がAIに日本語で指示を出す際、AIがこのファイルを読んで正しく編集できるようにしています。
-
----
-
-## プロジェクト概要
-
-- **サイト名：** MAEDA COSMETICS（前田コスメティクス）
-- **商品：** EVENE VV CREAM（BBクリーム）40g
-- **目的：** BBクリーム販売会社のコーポレートサイト＋商品紹介
-- **デザイン参考：** 資生堂のホームページ（高級感・画像多用・余白を大きく取る）
-- **ホスティング：** GitHub Pages / Cloudflare Pages
-- **公開URL：** https://client-c.pages.dev/
+このファイルは、CursorなどのAIがこのサイトを編集するときに必ず守るルールです。
+編集者（代表 前田）が日本語で指示を出します。指示がない部分は変えないでください。
 
 ---
 
-## 技術構成
+## 最重要ルール（必ず守る）
 
-- **フレームワーク：** なし（バニラHTML/CSS/JavaScript）
-- **CSSライブラリ：** なし（すべて手書き）
-- **JSライブラリ：** Swiper.js v11（CDN経由）
-- **フォント：** Google Fonts（Cormorant Garamond + Noto Sans JP）
-- **ビルド不要：** HTMLファイルをそのままブラウザで開ける静的サイト
+1. **これは「会社のホームページ」です。商品販売サイトではありません。**
+   主役は会社（株式会社EVEONE）。商品は事業の一つとして紹介する位置づけです。
+2. **文章・項目・並び順・リンク先・画像は、指示がない限り一字一句変えない。**
+   見た目（CSS）の調整を頼まれたときも、HTMLの文章には触れない。
+3. **「UVカット」「紫外線」「SPF」「日焼け止め（効果）」などの表記は絶対に書かない。**（効果が実証されていないため）
+   効能をうたう新しい文章を勝手に足さない。
+4. デザインは **黒×金（案I PANORAMA）** で統一する。白背景・赤のアクセントには戻さない。
+5. ヘッダー・フッター・メニューは **6ページすべて同じ** にする。1ページだけ変えない。
 
 ---
+
+## サイト情報
+
+- 公開URL：https://eveoneonline.com/
+- GitHub：eveonecontact-eng/vvcreame（main にプッシュすると Cloudflare Pages が自動で公開）
+- 技術：素のHTML / CSS / JavaScript（フレームワーク・ビルドなし）
 
 ## ファイル構成
 
 ```
-repo/
-├── index.html          トップページ
-├── about.html          会社概要（理念・代表挨拶・会社情報）
-├── products.html       商品紹介（商品詳細・使い方）
-├── contact.html        お問い合わせ（Googleフォーム・LINE）
-├── assets/
-│   ├── css/
-│   │   ├── style.css   メインCSS（全ページ共通）
-│   │   └── pages.css   サブページ専用CSS
-│   ├── js/
-│   │   └── main.js     メインJS（全ページ共通）
-│   └── images/         商品写真（218枚）
-└── .cursorrules        このファイル
+index.html       トップ（写真ギャラリー → PICK UP → BRAND → PRODUCTS → NEWS → Online Store → FOLLOW US）
+business.html    会社概要（事業内容・企業理念・MVV・創業ストーリー・会社詳細）
+officers.html    役員紹介
+products.html    商品（VV CREAM の詳細・使用前後・使い方）
+news.html        お知らせ一覧
+contact.html     お問い合わせ（Googleフォーム・公式LINE）
+assets/css/style.css   全ページ共通の見た目（色・フォントの変数はここ）
+assets/css/pages.css   サブページ専用の見た目
+assets/js/main.js      写真ギャラリーの自動スクロール・スマホメニュー・ふわっと表示
+assets/images/         画像
 ```
 
 ---
 
-## デザインルール（編集時に守ること）
+## デザインルール（黒×金）
 
-### 配色（CSS変数で管理）
-| 用途 | 変数名 | 値 |
-|------|--------|-----|
-| テキスト | `--color-text` | `#45433E`（温かみのあるダークブラウン。純黒ではない） |
-| テキスト薄 | `--color-text-light` | `#6B6560` |
-| 背景 | `--color-bg` | `#FFFFFF` |
-| 背景サブ | `--color-bg-muted` | `#F1F1F1`（薄いグレー） |
-| アクセント | `--color-accent` | `#C80421`（資生堂レッド。控えめに使う） |
-| フッター | `--color-footer-bg` | `#3D3D3D` |
+### 色（style.css の :root で管理。色を変えるときは変数の値だけを変える）
+| 用途 | 変数 | 値 |
+|---|---|---|
+| 背景 | `--color-bg` | `#0E0D0C` |
+| 交互の背景 | `--color-bg-muted` | `#131210` |
+| カード | `--color-card` / `--color-card-strong` | `#161513` / `#1C1A17` |
+| 本文 | `--color-text` | `#ECE7DE`（真っ白 #FFF は使わない） |
+| 説明文 | `--color-text-soft` | `#CFC9BD` |
+| 補足・日付 | `--color-text-light` | `#A9A295` |
+| 金 | `--color-accent` | `#C9A870`（見出しの英字・大事なボタンだけに。使いすぎない） |
+| フッター | `--color-footer-bg` | `#090908` |
 
 ### フォント
-- **英語の見出し：** `Cormorant Garamond`（セリフ体、大きめ、letter-spacing広め）
-- **日本語の本文：** `Noto Sans JP`（ゴシック体）
-- 見出しは「英語大（3.4rem）→ 日本語小（1.2rem）」の二段構成で統一
+- 英字：`Jost`（細め 300〜400、字間を広く）
+- 日本語：`Noto Sans JP`（本文は 300）
+- 見出しは「金の小さな英字（例：PRODUCTS）＋ グレーの日本語（例：商品紹介）」を中央そろえで
 
-### 余白
-- セクション間の余白は `padding: 90px 0` で統一（高級感の源）
-- コンテンツ幅は最大 `1110px`、左右余白 `40px`
-- **余白を詰めないこと。** 余白が高級感を生んでいる
+### 形
+- カード・写真：角丸 12px（写真ギャラリーは 8px）
+- ボタン：ピル型（`border-radius: 999px`）
+  - `.btn-outline` 細い枠線 / `.btn-filled` 金の塗り（ECサイトへのボタンなど）
+- セクションの上下余白は広く取る（PCで 110px）。詰めない
 
-### ボタン
-- 基本は「アウトラインボタン」（背景なし＋細い枠線）
-- ホバーで背景と文字色が反転する
-- 角丸は `border-radius: 4px`（丸すぎない）
+### ヘッダー
+- 中央に「株式会社EVEONE」、その下に横並びのメニュー（`.header-nav`）
+- 表示中のページのリンクに `aria-current="page"` を付ける（金の下線が出る）
+- スマホ（768px以下）は ≡ ボタンで全画面メニュー（`.fullscreen-nav`）
+
+---
+
+## よくある編集
+
+### お知らせを追加（index.html と news.html の両方）
+```html
+<li class="news-item">
+  <time class="news-date" datetime="2026-05-01">2026.05.01</time>
+  <span class="news-tag">INFO</span>
+  <a href="news.html" class="news-title">タイトル</a>   ← news.html では <h3 class="news-title">
+</li>
+```
+
+### PICK UP（トップの告知）を差し替え
+index.html の `.section-pickup` 内の画像・題名・日付・説明だけを書き換える。
+
+### 新しいページを追加
+既存のサブページ（例：officers.html）をコピーし、6ページすべての `.header-nav`・`.fullscreen-nav`・`.footer-nav` にリンクを足す。
 
 ### 画像
-- 画像は `assets/images/` フォルダ内にすべて格納
-- ファイル名は `LINE_ALBUM_20260314_260411_番号.jpg` の形式
-- 新しい画像を追加する場合も同フォルダに入れてHTMLのsrcを書き換える
+`assets/images/` に入れて `src` を書き換え、`alt` も必ず付ける。最初に見える画像以外は `loading="lazy"`。
 
 ---
 
-## 各ページの構成と編集ポイント
-
-### index.html（トップページ）
-| セクション | 説明 | 編集頻度 |
-|-----------|------|---------|
-| ヒーロー | Swiperフェードカルーセル（3枚）。画像・テキストの差し替え可能 | 中 |
-| BRAND | ブランド紹介。左に画像、右にテキスト | 低 |
-| PRODUCTS | 商品カード。商品が増えたら `product-card` をコピーして追加 | 高 |
-| GALLERY | 水平スクロールカルーセル（5枚）。画像追加は `swiper-slide` を増やす | 中 |
-| NEWS | お知らせ一覧。`news-item` を追加していく | 高 |
-| CTA | ECサイトへの誘導。URLを `href="#"` から実際のURLに差し替える | 1回 |
-| SNS | Instagram・LINEリンク。URLを差し替える | 1回 |
-
-### about.html（会社概要）
-| セクション | 説明 | 編集頻度 |
-|-----------|------|---------|
-| PHILOSOPHY | 理念テキスト＋画像 | 低 |
-| MESSAGE | 代表挨拶テキスト＋画像 | 低 |
-| COMPANY | 会社情報テーブル（会社名・代表・事業内容等） | 低 |
-
-### products.html（商品紹介）
-| セクション | 説明 | 編集頻度 |
-|-----------|------|---------|
-| 商品詳細 | メイン画像＋サムネイル3枚切替＋スペック表。ECサイトへのリンクあり | 中 |
-| HOW TO USE | 使い方3ステップ。画像＋テキストの差し替え可能 | 低 |
-
-### contact.html（お問い合わせ）
-| セクション | 説明 | 編集頻度 |
-|-----------|------|---------|
-| FORM | Googleフォーム埋め込みエリア。`iframe`のsrcにフォームURLを入れる | 1回 |
-| LINE | 公式LINEボタン。`href="#"` を実際のURLに差し替える | 1回 |
-
----
-
-## よくある編集パターン（AIへの指示例）
-
-### 画像を差し替えたい
-```
-「ヒーローの1枚目の画像を LINE_ALBUM_20260314_260411_50.jpg に変えて」
-```
-
-### 商品を追加したい
-```
-「index.htmlのPRODUCTSセクションに新しい商品カードを追加して。
-商品名は○○、画像は LINE_ALBUM_20260314_260411_XX.jpg を使って」
-```
-
-### お知らせを追加したい
-```
-「NEWSセクションに新しいお知らせを追加して。
-日付は2026年5月1日、タグはNEW、タイトルは『新商品を発売しました』」
-```
-
-### ECサイトのURLを設定したい
-```
-「ECサイトのリンクを全ページで https://○○○.com に変更して」
-→ index.html の CTA セクション と products.html の購入ボタン の2箇所
-```
-
-### Googleフォームを埋め込みたい
-```
-「contact.html のフォームプレースホルダーを削除して、
-代わりに以下のGoogleフォームURLをiframeで埋め込んで：https://docs.google.com/forms/d/e/○○○/viewform」
-```
-
----
-
-## 未設定のURL（前田さんから受領次第差し替え）
-
-- [ ] ECサイトURL → `index.html` CTAセクション＋`products.html` 購入ボタン
-- [ ] Instagram URL → `index.html` SNSセクション
-- [ ] 公式LINE URL → `index.html` SNSセクション＋`contact.html` LINEボタン
-- [ ] GoogleフォームURL → `contact.html` iframe
-
----
-
-## デプロイ方法
-
-1. ファイルを編集する
-2. ターミナルで以下を実行：
-```bash
-git add .
-git commit -m "変更内容の説明"
-git push
-```
-3. Cloudflare Pagesが自動でデプロイ（GitHub連携の場合）
-   または手動：`wrangler pages deploy . --project-name client-c`
-
----
-
-## 注意事項
-
-- `style.css` の CSS変数を変更すると全ページに影響する（意図的に統一している）
-- 画像218枚がすべてrepoに含まれている。不要な画像を削除すればデプロイサイズを軽量化可能
-- Swiper.jsはCDN経由で読み込んでいるのでオフラインでは動かない（ローカル確認時は注意）
-- `prefers-reduced-motion` 対応済み（アニメーション軽減設定のユーザーへの配慮）
+## 公開手順
+1. 編集して保存
+2. Cursorの「ソース管理」で変更を確認 → メッセージを書いて Commit → Sync（Push）
+3. 1〜2分で https://eveoneonline.com/ に反映
