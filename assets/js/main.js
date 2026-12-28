@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let userInteracting = false;
     let resumeTimer = null;
     let lastTs = 0;
-    const pxPerSecond = 28;
+    const pxPerSecond = 30;
+    let pos = null; // 自動スクロールの現在位置（小数点以下も保持）
 
     const loopWidth = () => (firstSet ? firstSet.offsetWidth : topFlowTrack.scrollWidth / 2);
 
@@ -109,8 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
         lastTs = ts;
 
         if (!buttonPaused && !userInteracting && !document.hidden) {
-          topFlowMarquee.scrollLeft += pxPerSecond * dt;
-          normalizeLoop();
+          // 小数点以下の移動量を pos に貯めてから反映する。
+          // （scrollLeft に直接 0.5px ずつ足すと、ブラウザが端数を切り捨てて止まって見えるため）
+          if (pos === null || Math.abs(topFlowMarquee.scrollLeft - pos) > 2) {
+            pos = topFlowMarquee.scrollLeft;
+          }
+          pos += pxPerSecond * dt;
+          const w = loopWidth();
+          if (w > 0 && pos >= w) pos -= w;
+          topFlowMarquee.scrollLeft = pos;
           updateFocus();
         }
         requestAnimationFrame(tick);

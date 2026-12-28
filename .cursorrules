@@ -14,7 +14,7 @@
 3. **「UVカット」「紫外線」「SPF」「日焼け止め（効果）」などの表記は絶対に書かない。**（効果が実証されていないため）
    効能をうたう新しい文章を勝手に足さない。
 4. デザインは **黒×金（案I PANORAMA）** で統一する。白背景・赤のアクセントには戻さない。
-5. ヘッダー・フッター・メニューは **6ページすべて同じ** にする。1ページだけ変えない。
+5. ヘッダー・フッター・メニューは **全ページ同じ** にする。1ページだけ変えない。
 
 ---
 
@@ -33,6 +33,10 @@ officers.html    役員紹介
 products.html    商品（VV CREAM の詳細・使用前後・使い方）
 news.html        お知らせ一覧
 contact.html     お問い合わせ（Googleフォーム・公式LINE）
+privacy.html     プライバシーポリシー（内容を変えるときは社長の確認を取る。末尾の制定日／改定日も更新）
+404.html         存在しないURLを開いたときのページ（リンクは / から始まる絶対パスで書く）
+sitemap.xml      Google向けのページ一覧（ページを増やしたら追加する）
+robots.txt       検索エンジン・AIへの案内（全体を許可）
 assets/css/style.css   全ページ共通の見た目（色・フォントの変数はここ）
 assets/css/pages.css   サブページ専用の見た目
 assets/js/main.js      写真ギャラリーの自動スクロール・スマホメニュー・ふわっと表示
@@ -88,7 +92,7 @@ assets/images/         画像
 index.html の `.section-pickup` 内の画像・題名・日付・説明だけを書き換える。
 
 ### 新しいページを追加
-既存のサブページ（例：officers.html）をコピーし、6ページすべての `.header-nav`・`.fullscreen-nav`・`.footer-nav` にリンクを足す。
+既存のサブページ（例：officers.html）をコピーし、全ページの `.header-nav`・`.fullscreen-nav`・`.footer-nav` にリンクを足す。
 
 ### 画像
 `assets/images/` に入れて `src` を書き換え、`alt` も必ず付ける。最初に見える画像以外は `loading="lazy"`。
@@ -97,7 +101,7 @@ index.html の `.section-pickup` 内の画像・題名・日付・説明だけ�
 
 ## 公開手順
 0. **style.css・pages.css・main.js を変えたときは、6ページすべての読み込み部分の版番号を新しい日付にする**
-   （例：`assets/css/style.css?v=20261226` → `?v=20270110`）。
+   （例：`assets/css/style.css?v=20261229` → `?v=20270110`）。
    CSSはブラウザに4時間保存されるため、番号を変えないとお客様の画面に古い見た目が残ります。
 1. 編集して保存
 2. Cursorの「ソース管理」で変更を確認 → メッセージを書いて Commit → Sync（Push）

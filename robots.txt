@@ -1,0 +1,6 @@
+# 株式会社EVEONE 公式サイト
+# すべての検索エンジン・AIに、サイト全体の閲覧を許可しています。
+User-agent: *
+Allow: /
+
+Sitemap: https://eveoneonline.com/sitemap.xml

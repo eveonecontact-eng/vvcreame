@@ -730,10 +730,6 @@ html.page-business .business-heading-desc + .business-heading:not(.company-profi
   margin-bottom: 24px;
 }
 
-.officer-name-en:last-child {
-  margin-bottom: 0;
-}
-
 .officer-bio {
   font-size: 1.5rem;
   line-height: 2.0;
@@ -971,4 +967,140 @@ html.page-business .business-heading-desc + .business-heading:not(.company-profi
   .company-table th { width: 100px; }
   .company-table th,
   .company-table td { padding: 16px 12px; font-size: 1.5rem; }
+}
+
+.officer-name-en:last-child {
+  margin-bottom: 0;
+}
+
+/* ===================================================
+   お知らせ（本文つき）
+   =================================================== */
+.news-title-text {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.news-body {
+  margin-top: 10px;
+  font-size: 1.4rem;
+  color: var(--color-text-soft);
+}
+
+.news-more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-gold-line);
+}
+
+/* お問い合わせ：個人情報の注記 */
+.contact-privacy-note {
+  margin-top: 12px;
+  font-size: 1.3rem;
+  color: var(--color-text-light);
+}
+
+.contact-privacy-note a {
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-gold-line);
+}
+
+/* ===================================================
+   プライバシーポリシー
+   =================================================== */
+.legal {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 1.5rem;
+  color: var(--color-text-soft);
+}
+
+.legal-lead {
+  margin-bottom: 40px;
+}
+
+.legal-heading {
+  margin: 44px 0 14px;
+  padding-bottom: 10px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.legal-list {
+  margin: 12px 0 0 1.4em;
+  list-style: disc;
+}
+
+.legal-list--num {
+  list-style: decimal;
+}
+
+.legal-list li {
+  margin-bottom: 6px;
+}
+
+.legal-list li::marker {
+  color: var(--color-accent);
+}
+
+.legal-info {
+  margin-top: 12px;
+  padding: 24px 28px;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+}
+
+.legal-info div {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.legal-info dt {
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  padding-top: 2px;
+}
+
+.legal-info a {
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-gold-line);
+}
+
+.legal-date {
+  margin-top: 40px;
+  text-align: right;
+  font-size: 1.3rem;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 600px) {
+  .legal { font-size: 1.4rem; }
+  .legal-info { padding: 18px 20px; }
+  .legal-info div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ===================================================
+   404（ページが見つかりません）
+   =================================================== */
+.notfound {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.notfound-text {
+  margin-bottom: 32px;
+  font-size: 1.5rem;
+  color: var(--color-text-soft);
 }
